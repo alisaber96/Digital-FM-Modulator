@@ -1,0 +1,22 @@
+;
+; coefficient (.COE) File
+; Generated on: 4-May-2018 16:10:00 By: M. Ali Saber
+;
+MEMORY_INITIALIZATION_RADIX = 16;
+MEMORY_INITIALIZATION_VECTOR = 
+0001,
+000A,
+0064,
+03E8,
+2710,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0;

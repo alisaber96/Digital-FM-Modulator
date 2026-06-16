@@ -1,0 +1,11 @@
+# MATLAB demo outputs
+generated/audio/
+generated/analysis/
+*.wav
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp

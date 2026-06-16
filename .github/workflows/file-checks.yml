@@ -1,0 +1,46 @@
+name: File Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-layout:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify repo layout
+        shell: pwsh
+        run: |
+          $required = @(
+            'README.md',
+            'LICENSE',
+            '.gitignore',
+            'src/fpga/README.md'
+          )
+
+          foreach ($path in $required) {
+            if (-not (Test-Path $path)) {
+              throw "Missing required file: $path"
+            }
+          }
+
+          $legacyBenches = Get-ChildItem -Path src/fpga -Recurse -File | Where-Object {
+            $_.Name -match '(?i)(^|_|-)(test|sim)' -or $_.BaseName -match '(?i)(simulation|simtest|testsim)'
+          }
+
+          if ($legacyBenches.Count -gt 0) {
+            $names = $legacyBenches | ForEach-Object { $_.FullName }
+            throw "Legacy test/simulation files should not be committed:`n$($names -join "`n")"
+          }
+
+          $rootFiles = Get-ChildItem -Path . -File | Where-Object {
+            $_.Name -notin @('README.md', 'LICENSE', '.gitignore')
+          }
+
+          if ($rootFiles.Count -gt 0) {
+            $names = $rootFiles | ForEach-Object { $_.Name }
+            throw "Unexpected files in repository root:`n$($names -join "`n")"
+          }
